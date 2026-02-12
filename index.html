@@ -1,140 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Will You Be My Valentine?</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      color: #fff;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 10;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 30px;
+    }
+    button {
+      background: #ff4b5c;
+      border: none;
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 1.2em;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #fff;
+      position: relative;
+      z-index: 10;
+    }
+    button:hover {
+      transform: scale(1.1);
+      background: #ff6b81;
+    }
+    #noButton {
+      position: relative;
+    }
 
-<style>
-body {
-  margin: 0;
-  font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #ff758c, #ff7eb3);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  overflow: hidden;
-}
+    /* Hearts animation */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: float 3s linear infinite;
+    }
+    .heart:before,
+    .heart:after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart:before {
+      top: -10px;
+      left: 0;
+    }
+    .heart:after {
+      left: 10px;
+      top: 0;
+    }
 
-.container {
-  background: rgba(255,255,255,0.15);
-  backdrop-filter: blur(10px);
-  padding: 50px;
-  border-radius: 25px;
-  text-align: center;
-  color: white;
-  width: 420px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
-  position: relative;
-  z-index: 10;
-}
-
-h1 {
-  margin-bottom: 30px;
-}
-
-button {
-  border: none;
-  padding: 14px 28px;
-  font-size: 1.2rem;
-  border-radius: 12px;
-  cursor: pointer;
-  color: white;
-  transition: 0.3s;
-  position: absolute;
-}
-
-#yesButton {
-  background: #ff2e63;
-  left: 70px;
-  bottom: 25px;
-}
-
-#noButton {
-  background: #444;
-  right: 70px;
-  bottom: 25px;
-}
-
-button:hover {
-  transform: scale(1.1);
-}
-
-.heart {
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  background: red;
-  transform: rotate(-45deg);
-  animation: fall 6s linear infinite;
-}
-
-.heart:before,
-.heart:after {
-  content: '';
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  background: red;
-  border-radius: 50%;
-}
-
-.heart:before { top: -7px; left: 0; }
-.heart:after { left: 7px; top: 0; }
-
-@keyframes fall {
-  0% { top: -10%; opacity: 1; }
-  100% { top: 110%; opacity: 0; }
-}
-</style>
+    @keyframes float {
+      0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+      100% { transform: translateY(-600px) rotate(-45deg); opacity: 0; }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="container">
+    <h1>Will you be my Valentine?</h1>
+    <button id="yesButton">Yes ❤️</button>
+    <button id="noButton">No 😢</button>
+  </div>
 
-<audio autoplay loop>
-  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
-</audio>
+  <script>
+    const yesButton = document.getElementById('yesButton');
+    const noButton = document.getElementById('noButton');
 
-<div class="container">
-  <h1>Will you be my Valentine? 💖</h1>
-  <button id="yesButton">Yes ❤️</button>
-  <button id="noButton">No 😢</button>
-</div>
+    // Yes button click - add confetti/hearts
+    yesButton.addEventListener('click', () => {
+      alert("Good choice! A package will be delivered at your address, My Valentine 💌");
 
-<script>
-const noBtn = document.getElementById("noButton");
+      // create hearts
+      for (let i = 0; i < 50; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.animationDuration = 2 + Math.random() * 3 + 's';
+        heart.style.width = 10 + Math.random() * 20 + 'px';
+        heart.style.height = heart.style.width;
+        document.body.appendChild(heart);
 
-function moveNo() {
-  const maxX = window.innerWidth - noBtn.offsetWidth - 10;
-  const maxY = window.innerHeight - noBtn.offsetHeight - 10;
+        // remove heart after animation
+        setTimeout(() => {
+          heart.remove();
+        }, 3000);
+      }
+    });
 
-  const x = Math.random() * maxX;
-  const y = Math.random() * maxY;
-
-  noBtn.style.left = x + "px";
-  noBtn.style.top = y + "px";
-}
-
-noBtn.addEventListener("mouseover", moveNo);
-noBtn.addEventListener("click", moveNo);
-noBtn.addEventListener("touchstart", moveNo);
-
-document.getElementById("yesButton").addEventListener("click", () => {
-  for(let i=0;i<120;i++){
-    const heart = document.createElement("div");
-    heart.classList.add("heart");
-    heart.style.left = Math.random()*window.innerWidth+"px";
-    heart.style.animationDuration = (Math.random()*3+3)+"s";
-    document.body.appendChild(heart);
-    setTimeout(()=>heart.remove(),6000);
-  }
-
-  setTimeout(()=>{
-    alert("Good choice 💌\nA package will be delivered at your address, My Valentine ❤️");
-  },500);
-});
-</script>
-
+    // Make "No" button hard to click
+    noButton.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noButton.clientWidth);
+      const y = Math.random() * (window.innerHeight - noButton.clientHeight);
+      noButton.style.position = 'absolute';
+      noButton.style.left = x + 'px';
+      noButton.style.top = y + 'px';
+    });
+  </script>
 </body>
 </html>
