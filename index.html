@@ -7,6 +7,7 @@
 
 <style>
 body {
+  margin: 0;
   font-family: 'Segoe UI', sans-serif;
   background: linear-gradient(135deg, #ff758c, #ff7eb3);
   display: flex;
@@ -23,17 +24,14 @@ body {
   border-radius: 25px;
   text-align: center;
   color: white;
-  width: 400px;
+  width: 420px;
   box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  position: relative;
+  z-index: 10;
 }
 
 h1 {
-  margin-bottom: 35px;
-}
-
-.button-area {
-  position: relative;
-  height: 140px;
+  margin-bottom: 30px;
 }
 
 button {
@@ -49,14 +47,14 @@ button {
 
 #yesButton {
   background: #ff2e63;
-  left: 20px;
-  bottom: 20px;
+  left: 70px;
+  bottom: 25px;
 }
 
 #noButton {
   background: #444;
-  right: 20px;
-  bottom: 20px;
+  right: 70px;
+  bottom: 25px;
 }
 
 button:hover {
@@ -65,8 +63,8 @@ button:hover {
 
 .heart {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   background: red;
   transform: rotate(-45deg);
   animation: fall 6s linear infinite;
@@ -76,8 +74,8 @@ button:hover {
 .heart:after {
   content: '';
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   background: red;
   border-radius: 50%;
 }
@@ -100,33 +98,30 @@ button:hover {
 
 <div class="container">
   <h1>Will you be my Valentine? 💖</h1>
-
-  <div class="button-area" id="area">
-    <button id="yesButton">Yes ❤️</button>
-    <button id="noButton">No 😢</button>
-  </div>
+  <button id="yesButton">Yes ❤️</button>
+  <button id="noButton">No 😢</button>
 </div>
 
 <script>
 const noBtn = document.getElementById("noButton");
-const area = document.getElementById("area");
 
-function moveButton() {
-  const areaWidth = area.clientWidth - noBtn.clientWidth;
-  const areaHeight = area.clientHeight - noBtn.clientHeight;
+function moveNo() {
+  const maxX = window.innerWidth - noBtn.offsetWidth - 10;
+  const maxY = window.innerHeight - noBtn.offsetHeight - 10;
 
-  const x = Math.random() * areaWidth;
-  const y = Math.random() * areaHeight;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
 
   noBtn.style.left = x + "px";
   noBtn.style.top = y + "px";
 }
 
-noBtn.addEventListener("mouseenter", moveButton);
-noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
 
 document.getElementById("yesButton").addEventListener("click", () => {
-  for(let i=0;i<80;i++){
+  for(let i=0;i<120;i++){
     const heart = document.createElement("div");
     heart.classList.add("heart");
     heart.style.left = Math.random()*window.innerWidth+"px";
